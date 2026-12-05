@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="ua.home.meters" version="1.2.1" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Показники</name>
+    <description>Облік показників лічильників</description>
+    <author>Home</author>
+    <content src="index.html" />
+    <access origin="https://localhost" />
+    <preference name="BackgroundColor" value="#ff0f1419" />
+    <preference name="StatusBarBackgroundColor" value="#ff0f1419" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#ff0f1419" />
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/splash.png" />
+    <preference name="FadeSplashScreenDuration" value="300" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="android-minSdkVersion" value="24" />
+    <platform name="android">
+        <icon src="res/icon.png" />
+    </platform>
+</widget>

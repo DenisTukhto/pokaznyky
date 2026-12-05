@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="cordova-plugin-meters-native" version="1.2.0"
+        xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>MetersNative</name>
+    <js-module src="meters.js" name="MetersNative">
+        <clobbers target="MetersNative" />
+    </js-module>
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="MetersNative">
+                <param name="android-package" value="ua.home.meters.nativeplugin.MetersPlugin" />
+            </feature>
+        </config-file>
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+            <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+            <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+            <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+            <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+        </config-file>
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <receiver android:name="ua.home.meters.nativeplugin.ReminderReceiver" android:exported="false" />
+            <receiver android:name="ua.home.meters.nativeplugin.BootReceiver" android:exported="true">
+                <intent-filter>
+                    <action android:name="android.intent.action.BOOT_COMPLETED" />
+                    <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                    <action android:name="android.intent.action.TIME_SET" />
+                    <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                </intent-filter>
+            </receiver>
+        </config-file>
+        <source-file src="src/android/MetersPlugin.java" target-dir="src/ua/home/meters/nativeplugin" />
+        <source-file src="src/android/BackupFolder.java" target-dir="src/ua/home/meters/nativeplugin" />
+        <source-file src="src/android/Reminders.java" target-dir="src/ua/home/meters/nativeplugin" />
+        <source-file src="src/android/ReminderReceiver.java" target-dir="src/ua/home/meters/nativeplugin" />
+        <source-file src="src/android/BootReceiver.java" target-dir="src/ua/home/meters/nativeplugin" />
+        <resource-file src="res/ic_meter_notify.xml" target="res/drawable/ic_meter_notify.xml" />
+    </platform>
+</plugin>

@@ -1,0 +1,20 @@
+{
+  "name": "ua.home.meters",
+  "displayName": "Показники",
+  "version": "1.1.0",
+  "description": "Облік показників лічильників",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "cordova-android": "^15.1.0",
+    "cordova-plugin-meters-native": "file:native-plugin"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-meters-native": {}
+    }
+  }
+}
